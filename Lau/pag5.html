@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta de Amor 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #cfc9c1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Dancing Script', cursive;
+    padding: 20px;
+}
+
+/* Carta */
+.letter-container {
+    width: 100%;
+    max-width: 600px;
+    background-color: #f9f7f4;
+    border: 2px solid #d4cec4;
+    border-radius: 12px;
+    padding: 50px 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    animation: fadeInLetter 1s ease forwards;
+}
+
+@keyframes fadeInLetter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Contenido de la carta */
+.letter-content {
+    color: #6b5d54;
+    font-size: 22px;
+    line-height: 2;
+    text-align: left;
+}
+
+.letter-content p {
+    margin-bottom: 25px;
+}
+
+.letter-greeting {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.letter-closing {
+    margin-top: 40px;
+    text-align: right;
+    font-size: 24px;
+}
+
+.letter-signature {
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .letter-container {
+        padding: 40px 25px;
+    }
+    
+    .letter-content {
+        font-size: 20px;
+    }
+    
+    .letter-greeting {
+        font-size: 26px;
+    }
+    
+    .letter-closing {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="letter-container">
+    <div class="letter-content">
+        <div class="letter-greeting">Mi amor,</div>
+        
+        <p>No puedo expresar todo lo que siento por ti en palabras, soy tan afortunado de tener a una mujer como tu ami lado, que me ama y me demuestra todo su amor dia tras dia.</p>
+        
+        <p>Quiero pasar el resto de mi dias contigo, compartiendo cada momento, cada risa, cada instante lleno de amor, seguir recolectando recuerdos juntos y que el amor que nos tenemos el uno por el otro aumente cada vez mas con el tiempo</p>
+        
+        <p>Gracias por ser mi compañera, mi mejor amiga, mi todo. Te amo DEMASIASO, Eres  y SIEMPRE seras el AMOR DE MI VIDA</p>
+        
+        <div class="letter-closing">
+            <div>Siempre tuyo,</div>
+            <div class="letter-signature">Tu novio que te ama mucho mi consentida.</div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Mi Angelito 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #cfc9c1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Dancing Script', cursive;
+    gap: 20px;
+}
+
+.envelope-wrapper {
+    position: relative;
+    width: 400px;
+    height: 260px;
+    animation: envelopeAppear 1s ease forwards;
+}
+
+@keyframes envelopeAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* Carta que sale del sobre */
+.letter {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    height: 350px;
+    background-color: #f9f7f4;
+    border: 1px solid #d4cec4;
+    border-radius: 8px;
+    padding: 30px 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    z-index: 0;
+    cursor: pointer;
+    transition: bottom 0.8s ease, transform 0.2s ease;
+}
+
+.letter.show {
+    animation: slideUpLetter 1s ease 1.5s forwards;
+}
+
+@keyframes slideUpLetter {
+    to {
+        bottom: 130px;
+    }
+}
+
+.letter:hover {
+    transform: translateX(-50%) scale(1.02);
+}
+
+.letter:active {
+    transform: translateX(-50%) scale(0.98);
+}
+
+/* Texto borroso de la carta */
+.letter-content {
+    filter: blur(4px);
+    color: #6b5d54;
+    font-size: 18px;
+    line-height: 1.8;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* Base del sobre - BLANCO */
+.envelope-base {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: #ffffff;
+    border: 2px solid #d4cec4;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 30px;
+    z-index: 1;
+    overflow: hidden;
+}
+
+/* Texto dentro del sobre */
+.envelope-text {
+    color: #6b5d54;
+    font-size: 24px;
+    text-align: center;
+    line-height: 1.8;
+    margin-top: 35px;
+}
+
+/* Solapa del sobre - ROJA */
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 35%;
+    background-color: #c74444;
+    border: 2px solid #b83939;
+    border-bottom: none;
+    border-radius: 18px 18px 0 0;
+    transform-origin: top center;
+    transition: transform 0.6s ease;
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+    z-index: 2;
+    animation: openEnvelope 1s ease 0.5s forwards;
+}
+
+@keyframes openEnvelope {
+    to {
+        transform: rotateX(-180deg);
+    }
+}
+
+/* Sombra sutil */
+.envelope-wrapper {
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.15));
+}
+
+/* Botón "Hunde la carta" - DEBAJO DEL SOBRE */
+.instruction-button {
+    opacity: 0;
+    font-size: 24px;
+    color: #2c2c2c;
+    font-weight: 700;
+    padding: 15px 30px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border: 2px solid #d4cec4;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: fadeInButton 1s ease 2.5s forwards;
+}
+
+@keyframes fadeInButton {
+    to {
+        opacity: 1;
+    }
+}
+
+.instruction-button:hover {
+    background-color: rgba(255, 255, 255, 0.8);
+    transform: scale(1.05);
+}
+
+.instruction-button:active {
+    transform: scale(0.95);
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .envelope-wrapper {
+        width: 90%;
+        height: auto;
+        aspect-ratio: 1.54;
+    }
+    
+    .envelope-text {
+        font-size: 20px;
+    }
+    
+    .instruction-button {
+        font-size: 20px;
+    }
+    
+    .letter {
+        height: 300px;
+    }
+    
+    .letter-content {
+        font-size: 16px;
+    }
+    
+    @keyframes slideUpLetter {
+        to {
+            bottom: 100px;
+        }
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="envelope-wrapper">
+    <div class="envelope">
+        <!-- Carta PRIMERO (z-index: 0) -->
+        <div class="letter" id="letter">
+            <div class="letter-content">
+                Mi amor,<br><br>
+                Cada día que paso a tu lado es un regalo. Tu sonrisa ilumina mis mañanas y tu amor llena mi corazón de felicidad. Quiero que sepas que eres la persona más importante en mi vida...<br><br>
+                Te amo más de lo que las palabras pueden expresar.<br><br>
+                Siempre tuyo,<br>
+                Tu novio
+            </div>
+        </div>
+        
+        <!-- Base del sobre SEGUNDO (z-index: 1) -->
+        <div class="envelope-base">
+            <div class="envelope-text" id="envelopeText">
+                <div><strong>De:</strong> Tu novio que te ama mucho.</div>
+                <div><strong>Para:</strong> Mi angelito.</div>
+            </div>
+        </div>
+        
+        <!-- Solapa roja TERCERO (z-index: 2) -->
+        <div class="envelope-flap"></div>
+    </div>
+</div>
+
+<!-- Botón DEBAJO del sobre -->
+<div class="instruction-button" id="instructionBtn">Hunde la carta</div>
+
+<script>
+const letter = document.getElementById('letter');
+const instructionBtn = document.getElementById('instructionBtn');
+
+// Mostrar la carta después de que se abra el sobre
+setTimeout(() => {
+    letter.classList.add('show');
+}, 1500);
+
+// Click en la carta o en el botón
+letter.addEventListener('click', openLetter);
+instructionBtn.addEventListener('click', openLetter);
+
+letter.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    openLetter();
+});
+
+instructionBtn.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    openLetter();
+});
+
+function openLetter() {
+    // Redirigir a página 5
+    console.log('Carta hundida!');
+    window.location.href = 'pag5.html';
+}
+</script>
+
+</body>
+</html>
